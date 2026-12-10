@@ -19,7 +19,7 @@
   },
   "dependencies": {
     "remixicon": "^4.8.0",
-    "vue": "^3.5.46"
+    "vue": "^3.5.47"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.7",
@@ -27,22 +27,22 @@
     "@tailwindcss/vite": "^4.3.5",
     "@typescript-eslint/eslint-plugin": "^8.74.0",
     "@typescript-eslint/parser": "^8.74.0",
-    "@vitejs/plugin-vue": "^6.0.11",
+    "@vitejs/plugin-vue": "^6.1.1",
     "daisyui": "^5.8.3",
     "eslint": "^10.16.0",
     "eslint-config-prettier": "^10.1.9",
-    "eslint-plugin-vue": "^10.12.1",
-    "globals": "^17.14.0",
+    "eslint-plugin-vue": "^10.13.0",
+    "globals": "^17.15.0",
     "npm-run-all": "^4.1.5",
     "postcss": "^8.5.34",
-    "prettier": "^3.10.1",
+    "prettier": "^3.10.2",
     "rimraf": "^6.1.4",
     "tailwindcss": "^4.3.5",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.74.0",
-    "vite": "^8.4.0",
-    "vue-eslint-parser": "^10.4.2",
-    "vue-tsc": "^3.3.14"
+    "vite": "^8.4.1",
+    "vue-eslint-parser": "^10.5.1",
+    "vue-tsc": "^3.4.1"
   },
   "packageManager": "yarn@4.15.0+sha512.07ec708ac11e2eaa4ea2b04cfbb272812f7e74a753f1595eaef4486c663a98306a30cca3e6fc40f7a0b168dcfb3a2490b6a5e0501e20fb69cc36f563dd161c53",
   "dependenciesMeta": {
