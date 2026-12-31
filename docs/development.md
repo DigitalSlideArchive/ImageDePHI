@@ -22,7 +22,7 @@ imagedephi
 #### Requirements
 
 ```bash
-python ^3.11
+python ^3.13
 node ^20
 ```
 
