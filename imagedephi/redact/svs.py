@@ -50,7 +50,7 @@ class SvsDescription:
                 continue
             if "=" not in metadata_component:
                 raise MalformedAperioFileError(
-                    f"Unparseable Aperio ImageDescription component: {metadata_component!r}"
+                    f"Unparsable Aperio ImageDescription component: {metadata_component!r}"
                 )
             key, value = [token.strip() for token in metadata_component.split("=", 1)]
             self.metadata[key] = self.try_get_numeric_value(value)
