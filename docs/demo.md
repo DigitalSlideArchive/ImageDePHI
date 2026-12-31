@@ -44,7 +44,7 @@ The first thing you'll need to do is select files for redaction.
 ![Button to open input directory browser](./images/step_1_input_directory_open_browser.png)
 Click the button in Step 1 to open up a file browser.
 
-![Input directory browswer](./images/step_1_input_directory_select_directory.png)
+![Input directory browser](./images/step_1_input_directory_select_directory.png)
 Navigate your computer's file system until you come to the directory where you downloaded your demo files, then click "Select."
 
 #### 4. Select Output Destination
@@ -130,7 +130,7 @@ imagedephi plan demo_files/SEER_Mouse_1_17158543_demo.svs
 
 Running the `plan` command on a single image will provide a detailed report of exactly how that particular image is redacted. To see this level of detail for all images in a directory, use the `-v` (verbose) option.
 
-The ouput of the `plan` command for that particular image reveals that it contains a metadata item with tag `55500` with no corresponding rule.
+The output of the `plan` command for that particular image reveals that it contains a metadata item with tag `55500` with no corresponding rule.
 
 #### 2. Create an override rule set
 
@@ -219,7 +219,7 @@ imagedephi plan -f file_list.txt
 
 ## Next Steps
 
-For more information about the ImageDePHI rules system, be sure to check out the [documention](../README.md).
+For more information about the ImageDePHI rules system, be sure to check out the [documentation](../README.md).
 
 ## Demo Data Citation
 ‘NCI SRP Mouse Tissue Whole Slide Images with Fake PHI/PII' data set, Version 1.0. Generated: December 29, 2021; Scanner: Leica Microsystems, Aperio AT2; Provided by: The National Cancer Institute (NCI) Surveillance Research Program (SRP).

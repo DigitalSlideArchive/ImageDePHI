@@ -19,7 +19,7 @@ NEWSUBFILETYPE_ID = tifftools.constants.Tag["NewSubfileType"].value
 def iter_ifds(
     ifds: list[IFD],
     tag_set=tifftools.constants.Tag,
-) -> Generator[IFD, None, None]:
+) -> Generator[IFD]:
     for ifd in ifds:
         for tag_id, entry in ifd["tags"].items():
             tag: tifftools.TiffTag = tifftools.constants.get_or_create_tag(

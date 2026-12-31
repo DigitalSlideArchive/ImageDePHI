@@ -102,7 +102,7 @@ def extract_thumbnail_from_image_bytes(
 
 
 def get_image_bytes_from_ifd(
-    ifd: "IFD",
+    ifd: IFD,
     file_name: str,
     max_width=MAX_ASSOCIATED_IMAGE_SIZE,
     max_height=MAX_ASSOCIATED_IMAGE_SIZE,

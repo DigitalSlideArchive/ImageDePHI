@@ -4,7 +4,7 @@ from pathlib import Path
 from imagedephi.utils.image import get_file_format_from_path
 
 
-def iter_image_files(path: Path) -> Generator[Path, None, None]:
+def iter_image_files(path: Path) -> Generator[Path]:
     file_format = None
     try:
         file_format = get_file_format_from_path(path)
@@ -15,7 +15,7 @@ def iter_image_files(path: Path) -> Generator[Path, None, None]:
         yield path
 
 
-def iter_image_dirs(paths: list[Path], recursive: bool = False) -> Generator[Path, None, None]:
+def iter_image_dirs(paths: list[Path], recursive: bool = False) -> Generator[Path]:
     for path in paths:
         if path.is_file():
             yield from iter_image_files(path)

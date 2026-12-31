@@ -1,0 +1,7 @@
+---
+rules:
+  unpinned-uses:
+    ignore:
+      # Hook revisions are version tags maintained by "pre-commit autoupdate", which cannot
+      # maintain commit hashes; GitHub Actions in the workflows remain hash-pinned
+      - .pre-commit-config.yaml

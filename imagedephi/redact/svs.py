@@ -52,7 +52,7 @@ class SvsDescription:
                 raise MalformedAperioFileError(
                     f"Unparsable Aperio ImageDescription component: {metadata_component!r}"
                 )
-            key, value = [token.strip() for token in metadata_component.split("=", 1)]
+            key, value = (token.strip() for token in metadata_component.split("=", 1))
             self.metadata[key] = self.try_get_numeric_value(value)
 
     def __str__(self) -> str:
@@ -175,7 +175,7 @@ class SvsRedactionPlan(TiffRedactionPlan):
                 assert isinstance(rule, MetadataReplaceRule)
                 data.metadata[rule.key_name] = rule.new_value
             elif redaction_operation == "modify_date":
-                # The "Date" field in the SVS desription appears to follow the format
+                # The "Date" field in the SVS description appears to follow the format
                 # MM/DD/YY
                 if rule.key_name == "Date":
                     try:

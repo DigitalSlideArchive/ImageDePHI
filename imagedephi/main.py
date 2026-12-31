@@ -541,7 +541,7 @@ def demo_data(data_dir: Path):
     demo_file_manifest = importlib.resources.files("imagedephi") / "demo_files.csv"
     with demo_file_manifest.open() as fd:
         reader = csv.DictReader(fd)
-        rows = [row for row in reader]
+        rows = [*reader]
         logger.info(f"Downloading files to {demo_file_dir}")
         with logging_redirect_tqdm(loggers=[logger]):
             for row in tqdm(rows, desc="Downloading demo images...", position=0, leave=True):
