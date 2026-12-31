@@ -1,5 +1,5 @@
 ## Development
-For efficient front end developement in the project root run:
+For efficient front end development in the project root run:
 
    ```bash
    export DEBUG=True

@@ -9,7 +9,7 @@ from imagedephi.utils.network import unused_tcp_port, wait_for_port
 
 
 @pytest_asyncio.fixture
-async def server(unused_tcp_port: int) -> AsyncGenerator[asyncio.Server, None]:
+async def server(unused_tcp_port: int) -> AsyncGenerator[asyncio.Server]:
     def server_callback(reader: asyncio.StreamReader, writer: asyncio.StreamWriter) -> None:
         pass
 

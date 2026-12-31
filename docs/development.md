@@ -11,6 +11,12 @@ To install for development:
     ```bash
     pip install tox
     ```
+* Install [pre-commit](https://pre-commit.com/) and its Git hooks, so style and security checks
+  run on each commit (the client checks need the web client installed, see below):
+    ```bash
+    pip install pre-commit
+    pre-commit install
+    ```
 
 ## Running the CLI
 With the virtual environment active, run the CLI:

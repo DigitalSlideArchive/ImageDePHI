@@ -1,0 +1,114 @@
+---
+# Initially run
+#   pre-commit install
+# See https://pre-commit.com for more information
+# See https://pre-commit.com/hooks.html for more hooks
+# Vendored Yarn releases are not maintained here
+exclude: ^client/\.yarn/
+default_language_version:
+  node: lts
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-added-large-files
+      - id: check-ast
+      - id: check-builtin-literals
+      - id: check-case-conflict
+      - id: check-docstring-first
+      - id: check-executables-have-shebangs
+      - id: check-json
+        # tsconfig files are JSON with comments
+        exclude: tsconfig.*\.json$
+      - id: check-merge-conflict
+      - id: check-shebang-scripts-are-executable
+      - id: check-symlinks
+      - id: check-toml
+      - id: check-yaml
+      - id: debug-statements
+      - id: destroyed-symlinks
+      - id: detect-private-key
+      - id: end-of-file-fixer
+      - id: fix-byte-order-marker
+      - id: forbid-new-submodules
+      - id: mixed-line-ending
+        args:
+          - --fix=lf
+      - id: no-commit-to-branch
+      - id: trailing-whitespace
+  - repo: https://github.com/pre-commit/pygrep-hooks
+    rev: v1.10.0
+    hooks:
+      - id: python-no-log-warn
+      - id: text-unicode-replacement-char
+  - repo: https://github.com/codespell-project/codespell
+    rev: v2.4.3
+    hooks:
+      - id: codespell
+  - repo: https://github.com/asottile/pyupgrade
+    rev: v3.22.0
+    hooks:
+      - id: pyupgrade
+        args:
+          - --py313-plus
+  - repo: https://github.com/psf/black-pre-commit-mirror
+    rev: 26.12.0
+    hooks:
+      - id: black
+  - repo: https://github.com/PyCQA/isort
+    rev: 9.0.2
+    hooks:
+      - id: isort
+  - repo: https://github.com/PyCQA/flake8
+    rev: 7.5.0
+    hooks:
+      - id: flake8
+        # Keep in sync with the "lint" environment in tox.ini
+        additional_dependencies:
+          - flake8-black
+          - flake8-bugbear
+          - flake8-docstrings
+          - flake8-isort
+          - pep8-naming
+  - repo: https://github.com/lyz-code/yamlfix
+    rev: 1.19.1
+    hooks:
+      - id: yamlfix
+        args:
+          - -c
+          - pyproject.toml
+        exclude: /node_modules/
+  - repo: https://github.com/zizmorcore/zizmor-pre-commit
+    rev: v1.34.0
+    hooks:
+      - id: zizmor
+        args:
+          - --no-progress
+          - --fix
+          - --min-severity=low
+  - repo: https://github.com/rbubley/mirrors-prettier
+    rev: v3.10.3
+    hooks:
+      - id: prettier
+        files: ^client/src/
+  - repo: local
+    hooks:
+      # These require the client dependencies to be installed ("yarn install" in "client").
+      # Yarn is installed by pre-commit itself; keep the version in sync with "packageManager"
+      # in client/package.json
+      - id: client-tsc
+        name: client type check (vue-tsc)
+        entry: yarn --cwd client run lint:tsc
+        language: node
+        additional_dependencies:
+          - "@yarnpkg/cli-dist@4.15.0"
+        files: ^client/
+        pass_filenames: false
+      - id: client-eslint
+        name: client lint (eslint)
+        entry: yarn --cwd client run lint:ci:check
+        language: node
+        additional_dependencies:
+          - "@yarnpkg/cli-dist@4.15.0"
+        files: ^client/
+        pass_filenames: false

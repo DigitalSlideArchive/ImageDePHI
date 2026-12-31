@@ -64,7 +64,7 @@ class TiffRedactionPlan(RedactionPlan):
     def _iter_ifds(
         ifds: list[IFD],
         tag_set=tifftools.constants.Tag,
-    ) -> Generator[IFD, None, None]:
+    ) -> Generator[IFD]:
         for ifd in ifds:
             for tag_id, entry in ifd["tags"].items():
                 tag: tifftools.TiffTag = tifftools.constants.get_or_create_tag(
@@ -83,7 +83,7 @@ class TiffRedactionPlan(RedactionPlan):
     def _iter_tiff_tag_entries(
         ifds: list[IFD],
         tag_set=tifftools.constants.Tag,
-    ) -> Generator[tuple[tifftools.TiffTag, IFD], None, None]:
+    ) -> Generator[tuple[tifftools.TiffTag, IFD]]:
         for ifd in ifds:
             for tag_id, entry in sorted(ifd["tags"].items()):
                 tag: tifftools.TiffTag = tifftools.constants.get_or_create_tag(
@@ -230,7 +230,7 @@ class TiffRedactionPlan(RedactionPlan):
             current_value = ifd["tags"][tag.value]["data"]
             new_value = self._get_modified_date(str(current_value))
             if not new_value:
-                logger.warn(
+                logger.warning(
                     f"Improper date format for {self.image_path}. Expected a date of format"
                     f" YYYY:MM:DD HH:MM:SS, got {str(current_value)} for tag {tag.value}."
                 )

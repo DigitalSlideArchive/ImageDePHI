@@ -1,5 +1,5 @@
 from enum import Enum
-from typing import Annotated, Any, Literal, Type, TypeAlias
+from typing import Annotated, Any, Literal, TypeAlias
 
 from pydantic import BaseModel, Field, validator
 
@@ -10,7 +10,7 @@ class FileFormat(Enum):
     DICOM = "dicom"
 
 
-expected_type_map: dict[str, list[Type[Any]]] = {
+expected_type_map: dict[str, list[type[Any]]] = {
     "integer": [int],
     "number": [int, float],
     "text": [str],
@@ -29,7 +29,7 @@ RedactionOperation: TypeAlias = Literal[
 
 
 class _Rule(BaseModel):
-    # key_name is not set by users, but is availible internally
+    # key_name is not set by users, but is available internally
     key_name: str = Field(exclude=True)
     action: Literal[
         "keep",
@@ -76,14 +76,14 @@ class ImageReplaceRule(ReplaceRule):
 class CheckTypeMetadataRule(_Rule):
     action: Literal["check_type"]
     expected_type: Literal["number", "integer", "text", "rational"]
-    valid_data_types: list[Type[Any]] = []
+    valid_data_types: list[type[Any]] = []
     expected_count: int = 1
 
     @validator("valid_data_types", pre=True, always=True)
     @classmethod
     def set_valid_data_types(
-        cls, valid_data_types: list[Type[Any]], values: dict[str, Any]
-    ) -> list[Type[Any]]:
+        cls, valid_data_types: list[type[Any]], values: dict[str, Any]
+    ) -> list[type[Any]]:
         valid_data_types = expected_type_map[values["expected_type"]]
         return valid_data_types
 

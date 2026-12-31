@@ -17,7 +17,7 @@ debug_mode = eval(str(os.environ.get("DEBUG")))
 
 
 @asynccontextmanager
-async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
+async def lifespan(app: FastAPI) -> AsyncGenerator[None]:
     # Reset server state on startup, to support unit testing
     shutdown_event.clear()
     app.state.last_exception = None

@@ -3,7 +3,7 @@ from __future__ import annotations
 import asyncio
 import os
 from pathlib import Path
-from typing import TYPE_CHECKING, Optional
+from typing import TYPE_CHECKING
 import urllib.parse
 
 from fastapi import APIRouter, HTTPException, WebSocket, WebSocketDisconnect
@@ -170,7 +170,7 @@ def get_associated_image(
 @router.get("/redaction_plan")
 def get_redaction_plan(
     input_directory: str = ("/"),  # noqa: B008
-    rules_path: Optional[str] = None,
+    rules_path: str | None = None,
     limit: int = 10,
     offset: int = 0,
     update: bool = True,
@@ -195,7 +195,7 @@ def get_redaction_plan(
 def redact(
     input_directory: str,  # noqa: B008
     output_directory: str,  # noqa: B008
-    rules_path: Optional[str] = None,
+    rules_path: str | None = None,
     rename: bool = True,
     export_associated: bool = False,
 ):

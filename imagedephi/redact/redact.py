@@ -10,7 +10,7 @@ from io import BytesIO
 import logging
 from pathlib import Path
 from shutil import copy2
-from typing import TYPE_CHECKING, Any, Dict, NamedTuple, TypeVar
+from typing import TYPE_CHECKING, Any, NamedTuple, TypeVar
 
 from PIL import Image, ImageDraw, ImageFont
 import tifftools
@@ -42,7 +42,7 @@ if TYPE_CHECKING:
 MAX_ASSOCIATED_OUTPUT_SIZE = 500
 
 tags_used: OrderedDict[str, dict[str, Any]] = OrderedDict()
-redaction_plan_report: Dict[str, Dict[str, Any]] = {}
+redaction_plan_report: dict[str, dict[str, Any]] = {}
 unprocessable_image_messages: list[str] = []
 
 T = TypeVar("T")
@@ -90,7 +90,7 @@ def get_base_rules(profile: str = "") -> Ruleset:
 
 
 def generator_to_list_with_progress(
-    generator: Generator[T, None, None], progress_bar_desc="Working..."
+    generator: Generator[T], progress_bar_desc="Working..."
 ) -> list[T]:
     result = []
     for item in tqdm(generator, desc=progress_bar_desc, dynamic_ncols=True, unit=" image(s) found"):
@@ -117,7 +117,7 @@ def create_redact_dir_and_manifest(
             associated_dir.mkdir()
         manifest_file.touch()
     except PermissionError:
-        logger.error("Cannnot create an output directory, permission error.")
+        logger.error("Cannot create an output directory, permission error.")
         raise
     else:
         logger.info(f"Created redaction folder: {redact_dir}")
@@ -198,7 +198,7 @@ def get_associated_outputs(
         except Exception:
             overview = missing_image(text=["overview", "missing"])
         return dict(label=label, thumbnail=overview)
-    return dict()
+    return {}
 
 
 def redact_images(
